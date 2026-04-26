@@ -1,0 +1,62 @@
+{% extends 'usertemplates/userhome.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card p-3 mb-4">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Upload CSV for Prediction</h4>
+                    <form method="POST" enctype="multipart/form-data" class="mt-3">
+                        {% csrf_token %}
+                        <input class="form-control mb-2" type="file" name="file" accept=".csv">
+                        <button class="btn btn-accent w-100" type="submit">Upload & Predict</button>
+                    </form>
+                    {% if error_message %}
+                        <div class="mt-2 text-danger">{{ error_message }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h6>Predicted Labels</h6>
+                    <ul class="list-group list-group-flush mt-2">
+                        {% for p in pred %}
+                        <li class="list-group-item">{{ p }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h6>Available Maintenance</h6>
+                    <ul class="list-group list-group-flush mt-2">
+                        {% for a in abc %}
+                        <li class="list-group-item">{{ a }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h6>Failure Types</h6>
+                    <ul class="list-group list-group-flush mt-2">
+                        {% for x in xyz %}
+                        <li class="list-group-item">{{ x }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
